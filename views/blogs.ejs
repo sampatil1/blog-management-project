@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+<h1>All Blogs</h1>
+
+<ul>
+    <% blogs.forEach(blog => {%>
+    <li>
+        <!-- <h3><%= blog.title %></h3>
+        <h3><%= blog.content %></h3> -->
+        <a href="/blogs/<%= blog.id %>"><%= blog.title %></a> by <b><%= blog.author %></b>
+        <% if(blog.author === "Admin") { %>
+            <span style="color:red">(Admin)</span>
+            <a href="/blogs/<%= blog.id %>" style="color:red; margin-left: 10px;" >[Delete]</a>
+            <% } %>
+    </li>
+<% }); %>
+</ul>
+<%- include('partials/footer') %>
